@@ -8,13 +8,14 @@ import (
 	"golevel/internal/grid"
 	"golevel/internal/model"
 	"golevel/internal/search"
+	"golevel/internal/symmetry"
 )
 
 // 类型别名。
 type (
-	Pos     = model.Pos
-	Level   = model.Level
-	Result  = search.Result
+	Pos    = model.Pos
+	Level  = model.Level
+	Result = search.Result
 )
 
 var (
@@ -24,7 +25,7 @@ var (
 
 // Options 是所有可调参数的唯一入口。
 type Options struct {
-	MaxBoxes int  // 允许的最大箱子数，默认 8
+	MaxBoxes    int  // 允许的最大箱子数，默认 8
 	CheckCorner bool // 是否启用角落死锁剪枝，默认 true
 }
 
@@ -56,3 +57,12 @@ func Solve(lv *Level, opt Options) (Result, error) {
 
 // CornerCount 统计落在角落死锁位的箱子数。
 func CornerCount(lv *Level, boxes [][2]int) int { return deadlock.CountCorner(lv, boxes) }
+
+// StabilizerSize 返回把关卡映回自身的 D4 变换个数，取值为 1、2、4 或 8。
+func StabilizerSize(lv *Level) int { return len(symmetry.Stabilizer(lv)) }
+
+// OrbitSize 返回关卡在 8 个 D4 变换下的不同像个数，恒有 OrbitSize*StabilizerSize = 8。
+func OrbitSize(lv *Level) int { return symmetry.OrbitSize(lv) }
+
+// CanonicalKey 返回关卡所在等价类的规范编码，编码相同即同一关。
+func CanonicalKey(lv *Level) string { return symmetry.Canonical(lv) }
