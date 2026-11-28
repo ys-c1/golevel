@@ -12,9 +12,9 @@ import (
 
 // 类型别名。
 type (
-	Pos     = model.Pos
-	Level   = model.Level
-	Result  = search.Result
+	Pos    = model.Pos
+	Level  = model.Level
+	Result = search.Result
 )
 
 var (
@@ -24,7 +24,7 @@ var (
 
 // Options 是所有可调参数的唯一入口。
 type Options struct {
-	MaxBoxes int  // 允许的最大箱子数，默认 8
+	MaxBoxes    int  // 允许的最大箱子数，默认 8
 	CheckCorner bool // 是否启用角落死锁剪枝，默认 true
 }
 
