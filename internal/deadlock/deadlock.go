@@ -26,6 +26,33 @@ func CountCorner(lv *model.Level, boxes [][2]int) int {
 	return n
 }
 
+// Precompute 预计算整张卡死位置表：对关卡内每个非墙格调用一次 Corner。
+// 判定只引用 Walls、Goals 与网格尺寸，与箱子初始位置、玩家位置无关，
+// 因此同一墙布局只需算一次；搜索期对任意状态的箱子判定均查这张表。
+// 为保证不出现两套判定，本函数是 Corner 谓词的唯一批量入口，逐格结果
+// 必须与直接调用 Corner 完全一致（由 internal/deadlock 测试强制）。
+func Precompute(lv *model.Level) map[model.Pos]bool {
+	table := make(map[model.Pos]bool)
+	for r := 0; r < lv.Rows; r++ {
+		for c := 0; c < lv.Cols; c++ {
+			p := model.Pos{R: r, C: c}
+			if lv.Walls[p] {
+				continue
+			}
+			if Corner(lv, p) {
+				table[p] = true
+			}
+		}
+	}
+	return table
+}
+
+// OnTable 报告箱子所在格是否在预计算的卡死位置表中，
+// 供搜索期逐箱判定，语义与 Corner(lv, p) 相同。
+func OnTable(table map[model.Pos]bool, p model.Pos) bool {
+	return table[p]
+}
+
 // Frozen 判断两箱是否互相贴成横向或纵向的一对且两端都是墙，此时若都不在目标上即死锁。
 func Frozen(lv *model.Level, a, b model.Pos) bool {
 	if lv.Goals[a] && lv.Goals[b] {

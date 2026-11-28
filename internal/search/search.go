@@ -50,6 +50,18 @@ func boxIndex(boxes [][2]int, p model.Pos) int {
 	return -1
 }
 
+// hitsTable 统计落在预计算卡死位置表中的箱子数；
+// 它与 deadlock.CountCorner 共用 Precompute/Corner 的同一谓词。
+func hitsTable(table map[model.Pos]bool, boxes [][2]int) int {
+	n := 0
+	for _, b := range boxes {
+		if table[model.Pos{R: b[0], C: b[1]}] {
+			n++
+		}
+	}
+	return n
+}
+
 func solved(lv *model.Level, boxes [][2]int) bool {
 	for _, b := range boxes {
 		if !lv.Goals[model.Pos{R: b[0], C: b[1]}] {
@@ -60,12 +72,16 @@ func solved(lv *model.Level, boxes [][2]int) bool {
 }
 
 // Solve 返回最少推动次数的解，无解时返回错误。
+//
+// 卡死位置表在进入搜索前由 deadlock.Precompute 预计算一次，
+// 搜索过程中所有角落死锁判定都查同一张表，避免出现两套判定导致漏判。
 func Solve(lv *model.Level) (Result, error) {
 	start := make([][2]int, len(lv.Boxes))
 	for i, b := range lv.Boxes {
 		start[i] = [2]int{b.R, b.C}
 	}
-	if deadlock.CountCorner(lv, start) > 0 {
+	freezeTable := deadlock.Precompute(lv)
+	if hitsTable(freezeTable, start) > 0 {
 		return Result{}, fmt.Errorf("%w: 初始即角落死锁", model.ErrNoSolution)
 	}
 	frontier := []node{{player: lv.Player, boxes: start}}
@@ -104,7 +120,7 @@ func Solve(lv *model.Level) (Result, error) {
 				boxes[idx] = [2]int{bp.R, bp.C}
 				pushes++
 			}
-			cnt := deadlock.CountCorner(lv, boxes)
+			cnt := hitsTable(freezeTable, boxes)
 			if cnt > 0 {
 				continue
 			}

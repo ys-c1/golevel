@@ -12,9 +12,9 @@ import (
 
 // 类型别名。
 type (
-	Pos     = model.Pos
-	Level   = model.Level
-	Result  = search.Result
+	Pos    = model.Pos
+	Level  = model.Level
+	Result = search.Result
 )
 
 var (
@@ -24,7 +24,7 @@ var (
 
 // Options 是所有可调参数的唯一入口。
 type Options struct {
-	MaxBoxes int  // 允许的最大箱子数，默认 8
+	MaxBoxes    int  // 允许的最大箱子数，默认 8
 	CheckCorner bool // 是否启用角落死锁剪枝，默认 true
 }
 
@@ -56,3 +56,8 @@ func Solve(lv *Level, opt Options) (Result, error) {
 
 // CornerCount 统计落在角落死锁位的箱子数。
 func CornerCount(lv *Level, boxes [][2]int) int { return deadlock.CountCorner(lv, boxes) }
+
+// FreezeTable 预计算卡死位置表。它与搜索期 Solve 内部使用的表同源：
+// 两者都由 deadlock.Precompute 对每个非墙格调用 deadlock.Corner 生成，
+// 因此预计算表与搜索判定严格一致，不会漏判。
+func FreezeTable(lv *Level) map[Pos]bool { return deadlock.Precompute(lv) }
