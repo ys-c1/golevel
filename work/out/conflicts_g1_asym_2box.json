@@ -1,0 +1,193 @@
+[
+  {
+    "size": 16,
+    "levelIds": [
+      "r1c2+r3c2",
+      "r1c2+r3c3",
+      "r1c2+r3c4",
+      "r1c2+r3c5",
+      "r1c3+r3c2",
+      "r1c3+r3c3",
+      "r1c3+r3c4",
+      "r1c3+r3c5",
+      "r1c4+r3c2",
+      "r1c4+r3c3",
+      "r1c4+r3c4",
+      "r1c4+r3c5",
+      "r1c5+r3c2",
+      "r1c5+r3c3",
+      "r1c5+r3c4",
+      "r1c5+r3c5"
+    ]
+  },
+  {
+    "size": 8,
+    "levelIds": [
+      "r1c2+r2c4",
+      "r1c2+r2c5",
+      "r1c3+r2c4",
+      "r1c3+r2c5",
+      "r1c4+r2c4",
+      "r1c4+r2c5",
+      "r1c5+r2c4",
+      "r1c5+r2c5"
+    ]
+  },
+  {
+    "size": 8,
+    "levelIds": [
+      "r2c4+r3c2",
+      "r2c4+r3c3",
+      "r2c4+r3c4",
+      "r2c4+r3c5",
+      "r2c5+r3c2",
+      "r2c5+r3c3",
+      "r2c5+r3c4",
+      "r2c5+r3c5"
+    ]
+  },
+  {
+    "size": 4,
+    "levelIds": [
+      "r1c1+r3c2",
+      "r1c1+r3c3",
+      "r1c1+r3c4",
+      "r1c1+r3c5"
+    ]
+  },
+  {
+    "size": 4,
+    "levelIds": [
+      "r1c2+r2c3",
+      "r1c3+r2c3",
+      "r1c4+r2c3",
+      "r1c5+r2c3"
+    ]
+  },
+  {
+    "size": 4,
+    "levelIds": [
+      "r1c2+r3c1",
+      "r1c3+r3c1",
+      "r1c4+r3c1",
+      "r1c5+r3c1"
+    ]
+  },
+  {
+    "size": 4,
+    "levelIds": [
+      "r1c2+r3c6",
+      "r1c3+r3c6",
+      "r1c4+r3c6",
+      "r1c5+r3c6"
+    ]
+  },
+  {
+    "size": 4,
+    "levelIds": [
+      "r1c6+r3c2",
+      "r1c6+r3c3",
+      "r1c6+r3c4",
+      "r1c6+r3c5"
+    ]
+  },
+  {
+    "size": 4,
+    "levelIds": [
+      "r2c3+r3c2",
+      "r2c3+r3c3",
+      "r2c3+r3c4",
+      "r2c3+r3c5"
+    ]
+  },
+  {
+    "size": 3,
+    "levelIds": [
+      "r1c2+r1c4",
+      "r1c2+r1c5",
+      "r1c3+r1c5"
+    ]
+  },
+  {
+    "size": 3,
+    "levelIds": [
+      "r1c2+r1c6",
+      "r1c3+r1c6",
+      "r1c4+r1c6"
+    ]
+  },
+  {
+    "size": 3,
+    "levelIds": [
+      "r1c2+r2c6",
+      "r1c3+r2c6",
+      "r1c4+r2c6"
+    ]
+  },
+  {
+    "size": 3,
+    "levelIds": [
+      "r2c6+r3c2",
+      "r2c6+r3c3",
+      "r2c6+r3c4"
+    ]
+  },
+  {
+    "size": 3,
+    "levelIds": [
+      "r3c2+r3c4",
+      "r3c2+r3c5",
+      "r3c3+r3c5"
+    ]
+  },
+  {
+    "size": 3,
+    "levelIds": [
+      "r3c2+r3c6",
+      "r3c3+r3c6",
+      "r3c4+r3c6"
+    ]
+  },
+  {
+    "size": 2,
+    "levelIds": [
+      "r1c1+r1c4",
+      "r1c1+r1c5"
+    ]
+  },
+  {
+    "size": 2,
+    "levelIds": [
+      "r1c1+r2c4",
+      "r1c1+r2c5"
+    ]
+  },
+  {
+    "size": 2,
+    "levelIds": [
+      "r1c6+r2c4",
+      "r1c6+r2c5"
+    ]
+  },
+  {
+    "size": 2,
+    "levelIds": [
+      "r2c4+r3c1",
+      "r2c5+r3c1"
+    ]
+  },
+  {
+    "size": 2,
+    "levelIds": [
+      "r2c4+r3c6",
+      "r2c5+r3c6"
+    ]
+  },
+  {
+    "size": 2,
+    "levelIds": [
+      "r3c1+r3c4",
+      "r3c1+r3c5"
+    ]
+  }
+]

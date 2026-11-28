@@ -1,0 +1,5 @@
+g1_asym_2box.txt: checked=16320 (of 16320 possible) mismatches=0
+g2_sym_2box.txt: checked=9555 (of 9555 possible) mismatches=0
+g3_asym_3box.txt: checked=380800 (of 380800 possible) mismatches=0
+g4_sym_3box.txt: checked=4704 (of 4704 possible) mismatches=0
+ALL CHECKS PASSED
