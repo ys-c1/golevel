@@ -13,3 +13,9 @@
 make test
 go run ./cmd/golevel solve
 ```
+
+## 双向搜索内存方案
+
+`docs/bidirectional-memory-plan.md` 给出双向分层搜索在 32/128 MiB 预算下的整数层
+深度分配区间、最优分配证明与峰值误差。配套测量探针 `cmd/memprobe`（前向推箱 /
+后向拉箱分层 BFS）、分析脚本 `scripts/`、关卡与固化分层表 `testdata/`。
