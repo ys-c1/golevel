@@ -56,3 +56,14 @@ func Solve(lv *Level, opt Options) (Result, error) {
 
 // CornerCount 统计落在角落死锁位的箱子数。
 func CornerCount(lv *Level, boxes [][2]int) int { return deadlock.CountCorner(lv, boxes) }
+
+// FrozenPairs 列出所有被冻结箱判据判为死锁的箱对。
+func FrozenPairs(lv *Level, boxes [][2]int) [][2]Pos { return deadlock.FindFrozen(lv, boxes) }
+
+// JammedPairs 列出所有被顶死判据（两箱可移动方向集合的交为空）判出的箱对。
+func JammedPairs(lv *Level, boxes [][2]int) [][2]Pos { return deadlock.FindJammed(lv, boxes) }
+
+// MovableDirs 返回箱子的可移动方向集合，方向以 (dR, dC) 表示。
+func MovableDirs(lv *Level, p Pos, boxes map[Pos]bool) [][2]int {
+	return deadlock.MovableDirs(lv, p, boxes)
+}

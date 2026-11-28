@@ -46,6 +46,73 @@ func Frozen(lv *model.Level, a, b model.Pos) bool {
 	return blocked(lv, up) && blocked(lv, down)
 }
 
+// MovableDirs 返回箱子 p 的可移动方向集合：目标格在界内、非墙且非其他箱子。
+// 方向以 (dR, dC) 表示，顺序为上、下、左、右。
+func MovableDirs(lv *model.Level, p model.Pos, boxes map[model.Pos]bool) [][2]int {
+	dirs := [][2]int{{-1, 0}, {1, 0}, {0, -1}, {0, 1}}
+	out := make([][2]int, 0, 4)
+	for _, d := range dirs {
+		q := model.Pos{R: p.R + d[0], C: p.C + d[1]}
+		if q.R < 0 || q.C < 0 || q.R >= lv.Rows || q.C >= lv.Cols {
+			continue
+		}
+		if lv.Walls[q] || boxes[q] {
+			continue
+		}
+		out = append(out, d)
+	}
+	return out
+}
+
+// JammedPair 判断相邻两箱是否互相顶死：两箱可移动方向集合的交为空，
+// 即 M(a) ∩ M(b) = ∅，且两箱不都在目标上。
+// 交为空意味着两箱不存在共同的平移方向，无法在通道里整体挪动，
+// 而沿轴向的推动又被对方挡住，垂直方向被墙挡住，故两箱均不可动。
+func JammedPair(lv *model.Level, a, b model.Pos) bool {
+	if lv.Goals[a] && lv.Goals[b] {
+		return false
+	}
+	adj := (a.R == b.R && abs(a.C-b.C) == 1) || (a.C == b.C && abs(a.R-b.R) == 1)
+	if !adj {
+		return false
+	}
+	boxes := map[model.Pos]bool{a: true, b: true}
+	ma := MovableDirs(lv, a, boxes)
+	mb := MovableDirs(lv, b, boxes)
+	for _, da := range ma {
+		for _, db := range mb {
+			if da == db {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// FindFrozen 列出所有被 Frozen 判为死锁的箱对。
+func FindFrozen(lv *model.Level, boxes [][2]int) [][2]model.Pos {
+	return findPairs(lv, boxes, Frozen)
+}
+
+// FindJammed 列出所有被 JammedPair 判为互相顶死的箱对。
+func FindJammed(lv *model.Level, boxes [][2]int) [][2]model.Pos {
+	return findPairs(lv, boxes, JammedPair)
+}
+
+func findPairs(lv *model.Level, boxes [][2]int, pred func(*model.Level, model.Pos, model.Pos) bool) [][2]model.Pos {
+	var out [][2]model.Pos
+	for i := 0; i < len(boxes); i++ {
+		for j := i + 1; j < len(boxes); j++ {
+			a := model.Pos{R: boxes[i][0], C: boxes[i][1]}
+			b := model.Pos{R: boxes[j][0], C: boxes[j][1]}
+			if pred(lv, a, b) {
+				out = append(out, [2]model.Pos{a, b})
+			}
+		}
+	}
+	return out
+}
+
 func blocked(lv *model.Level, p model.Pos) bool {
 	if p.R < 0 || p.C < 0 || p.R >= lv.Rows || p.C >= lv.Cols {
 		return true
