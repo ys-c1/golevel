@@ -25,3 +25,16 @@ type State struct {
 	Player Pos
 	Boxes  [][2]int
 }
+
+// Squares 返回地图内的全部空地（非墙），箱子、目标与玩家都不影响结果。
+func (lv *Level) Squares() []Pos {
+	out := make([]Pos, 0, lv.Rows*lv.Cols)
+	for r := 0; r < lv.Rows; r++ {
+		for c := 0; c < lv.Cols; c++ {
+			if !lv.Walls[Pos{R: r, C: c}] {
+				out = append(out, Pos{R: r, C: c})
+			}
+		}
+	}
+	return out
+}
