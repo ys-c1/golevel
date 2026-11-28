@@ -2,6 +2,7 @@
 package search
 
 import (
+	"errors"
 	"fmt"
 	"sort"
 
@@ -9,6 +10,9 @@ import (
 	"golevel/internal/grid"
 	"golevel/internal/model"
 )
+
+// ErrTooManyStates 表示搜索状态数超过上限，可解性未知。
+var ErrTooManyStates = errors.New("状态数超限")
 
 // Result 是求解结果。
 type Result struct {
@@ -61,6 +65,12 @@ func solved(lv *model.Level, boxes [][2]int) bool {
 
 // Solve 返回最少推动次数的解，无解时返回错误。
 func Solve(lv *model.Level) (Result, error) {
+	return SolveLimit(lv, 0)
+}
+
+// SolveLimit 与 Solve 相同，但 maxStates > 0 时限制入队状态数，
+// 超限返回 ErrTooManyStates，此时可解性未知。
+func SolveLimit(lv *model.Level, maxStates int) (Result, error) {
 	start := make([][2]int, len(lv.Boxes))
 	for i, b := range lv.Boxes {
 		start[i] = [2]int{b.R, b.C}
@@ -80,6 +90,9 @@ func Solve(lv *model.Level) (Result, error) {
 		{[2]int{0, 1}, "r"},
 	}
 	for len(frontier) > 0 {
+		if maxStates > 0 && len(seen) > maxStates {
+			return Result{}, fmt.Errorf("%w: 状态=%d 上限=%d", ErrTooManyStates, len(seen), maxStates)
+		}
 		cur := frontier[0]
 		frontier = frontier[1:]
 		if solved(lv, cur.boxes) {
