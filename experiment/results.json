@@ -1,0 +1,106 @@
+[
+  {
+    "name": "width-1",
+    "width_cells": 1,
+    "map": "# #       # #\n#           #\n#   $$$ @   #\n#           #\n#   #.#.#.# #\n#############",
+    "manhattan_lower_bound_D": 12,
+    "push_optimal": {
+      "pushes": 12,
+      "moves": 28,
+      "adjacent_step_reversals": 3,
+      "states_explored": 10386,
+      "move_sequence": "ullDulDDlluRRRldRRRuulDDurrD"
+    },
+    "metrics": {
+      "walk_steps": 16,
+      "moves_per_push": 2.3333333333333335,
+      "adjacent_step_reversals": 3,
+      "push_direction_turns": 2,
+      "vertical_pushes": 6,
+      "horizontal_pushes": 6
+    },
+    "repo_move_bfs_solver": {
+      "pushes_reported": 12,
+      "moves_reported": 24
+    },
+    "sequence_independently_verified": true
+  },
+  {
+    "name": "width-2",
+    "width_cells": 2,
+    "map": "################\n#@ $ $ $ . . . #\n#              #\n################",
+    "manhattan_lower_bound_D": 18,
+    "push_optimal": {
+      "pushes": 18,
+      "moves": 45,
+      "adjacent_step_reversals": 0,
+      "states_explored": 216,
+      "move_sequence": "drrrrruRRRRRRdlllllllluRRRRRRdlllllllluRRRRRR"
+    },
+    "metrics": {
+      "walk_steps": 27,
+      "moves_per_push": 2.5,
+      "adjacent_step_reversals": 0,
+      "push_direction_turns": 0,
+      "vertical_pushes": 0,
+      "horizontal_pushes": 18
+    },
+    "repo_move_bfs_solver": {
+      "pushes_reported": 18,
+      "moves_reported": 45
+    },
+    "sequence_independently_verified": true
+  },
+  {
+    "name": "width-3",
+    "width_cells": 3,
+    "map": "################\n#@ $ $ $ . . . #\n#              #\n#              #\n################",
+    "manhattan_lower_bound_D": 18,
+    "push_optimal": {
+      "pushes": 18,
+      "moves": 45,
+      "adjacent_step_reversals": 0,
+      "states_explored": 216,
+      "move_sequence": "drrrrruRRRRRRdlllllllluRRRRRRdlllllllluRRRRRR"
+    },
+    "metrics": {
+      "walk_steps": 27,
+      "moves_per_push": 2.5,
+      "adjacent_step_reversals": 0,
+      "push_direction_turns": 0,
+      "vertical_pushes": 0,
+      "horizontal_pushes": 18
+    },
+    "repo_move_bfs_solver": {
+      "pushes_reported": 18,
+      "moves_reported": 45
+    },
+    "sequence_independently_verified": true
+  },
+  {
+    "name": "width-4",
+    "width_cells": 4,
+    "map": "################\n#@ $ $ $ . . . #\n#              #\n#              #\n#              #\n################",
+    "manhattan_lower_bound_D": 18,
+    "push_optimal": {
+      "pushes": 18,
+      "moves": 45,
+      "adjacent_step_reversals": 0,
+      "states_explored": 216,
+      "move_sequence": "drrrrruRRRRRRdlllllllluRRRRRRdlllllllluRRRRRR"
+    },
+    "metrics": {
+      "walk_steps": 27,
+      "moves_per_push": 2.5,
+      "adjacent_step_reversals": 0,
+      "push_direction_turns": 0,
+      "vertical_pushes": 0,
+      "horizontal_pushes": 18
+    },
+    "repo_move_bfs_solver": {
+      "pushes_reported": 18,
+      "moves_reported": 45
+    },
+    "sequence_independently_verified": true
+  }
+]
