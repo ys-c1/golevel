@@ -1,0 +1,1495 @@
+[
+  {
+    "name": "L1-3箱单竖井",
+    "n": 3,
+    "total": 6,
+    "feasible": 1,
+    "gap": 5,
+    "ratio": 0.16666666666666666,
+    "map": "########\n#      #\n# $$$@ #\n#.     #\n#.######\n#.######\n########\n",
+    "constraints": [
+      {
+        "before": 2,
+        "after": 1,
+        "cell": {
+          "r": 4,
+          "c": 1
+        }
+      },
+      {
+        "before": 1,
+        "after": 0,
+        "cell": {
+          "r": 3,
+          "c": 1
+        }
+      }
+    ],
+    "orders": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "ok": true
+      }
+    ],
+    "witnesses": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "L2-3箱竖井加独立箱",
+    "n": 3,
+    "total": 6,
+    "feasible": 3,
+    "gap": 3,
+    "ratio": 0.5,
+    "map": "#########\n#       #\n# $$$@  #\n#.      #\n#.####.##\n#########\n",
+    "constraints": [
+      {
+        "before": 1,
+        "after": 0,
+        "cell": {
+          "r": 3,
+          "c": 1
+        }
+      }
+    ],
+    "orders": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "ok": true
+      }
+    ],
+    "witnesses": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "L3-4箱双竖井",
+    "n": 4,
+    "total": 24,
+    "feasible": 6,
+    "gap": 18,
+    "ratio": 0.25,
+    "map": "##########\n#        #\n# $$$$@  #\n#        #\n#.######.#\n#.######.#\n##########\n",
+    "constraints": [
+      {
+        "before": 2,
+        "after": 0,
+        "cell": {
+          "r": 5,
+          "c": 1
+        }
+      },
+      {
+        "before": 3,
+        "after": 1,
+        "cell": {
+          "r": 5,
+          "c": 8
+        }
+      }
+    ],
+    "orders": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "ok": true
+      }
+    ],
+    "witnesses": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          2,
+          1
+        ]
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "blocker": 1,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 8
+        },
+        "locked": [
+          2,
+          1
+        ]
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          3,
+          0
+        ]
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          3,
+          0
+        ]
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          3,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "name": "L4-4箱单竖井",
+    "n": 4,
+    "total": 24,
+    "feasible": 1,
+    "gap": 23,
+    "ratio": 0.041666666666666664,
+    "map": "#########\n#       #\n# $$$$@ #\n#.      #\n#.#######\n#.#######\n#.#######\n#########\n",
+    "constraints": [
+      {
+        "before": 3,
+        "after": 2,
+        "cell": {
+          "r": 5,
+          "c": 1
+        }
+      },
+      {
+        "before": 2,
+        "after": 1,
+        "cell": {
+          "r": 4,
+          "c": 1
+        }
+      },
+      {
+        "before": 1,
+        "after": 0,
+        "cell": {
+          "r": 3,
+          "c": 1
+        }
+      }
+    ],
+    "orders": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "perm": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "ok": true
+      }
+    ],
+    "witnesses": [
+      {
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          0
+        ]
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          1
+        ]
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "blocker": 2,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          2
+        ]
+      },
+      {
+        "perm": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "blocker": 2,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          2
+        ]
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "blocker": 2,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          2
+        ]
+      },
+      {
+        "perm": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "blocker": 2,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          2
+        ]
+      },
+      {
+        "perm": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "blocker": 2,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          2
+        ]
+      },
+      {
+        "perm": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "blocker": 2,
+        "blocked": 3,
+        "cell": {
+          "r": 5,
+          "c": 1
+        },
+        "locked": [
+          2
+        ]
+      },
+      {
+        "perm": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          3,
+          0
+        ]
+      },
+      {
+        "perm": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          3,
+          0
+        ]
+      },
+      {
+        "perm": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          3,
+          1
+        ]
+      },
+      {
+        "perm": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "blocker": 1,
+        "blocked": 2,
+        "cell": {
+          "r": 4,
+          "c": 1
+        },
+        "locked": [
+          3,
+          1
+        ]
+      },
+      {
+        "perm": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "blocker": 0,
+        "blocked": 1,
+        "cell": {
+          "r": 3,
+          "c": 1
+        },
+        "locked": [
+          3,
+          2,
+          0
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推箱子到达次序分析</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #fcfcfb; --page: #f9f9f7;
+    --text-primary: #0b0b0b; --text-secondary: #52514e; --muted: #898781;
+    --series-total: #2a78d6; --series-feas: #eb6834;
+    --grid: #e1e0d9; --baseline: #c3c2b7; --good:#006300; --warn:#b03a2e;
+    --ring: rgba(11,11,11,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1:#1a1a19; --page:#0d0d0d;
+      --text-primary:#f0efec; --text-secondary:#c3c2b7; --muted:#898781;
+      --series-total:#3987e5; --series-feas:#d95926;
+      --grid:#2c2c2a; --baseline:#383835; --good:#0ca30c; --warn:#e66767;
+      --ring:rgba(255,255,255,0.10);
+    }
+  }
+  * { box-sizing: border-box; }
+  body.viz-root { margin:0; background:var(--page); color:var(--text-primary);
+    font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:32px 24px 64px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:36px 0 12px; border-bottom:1px solid var(--grid); padding-bottom:6px; }
+  h3 { margin:0 0 10px; font-size:17px; }
+  h4 { margin:12px 0 6px; font-size:14px; color:var(--text-secondary); }
+  .muted, .muted * { color:var(--muted); font-weight:400; }
+  .lead { color:var(--text-secondary); max-width:880px; }
+  .panel, .card { background:var(--surface-1); border:1px solid var(--ring);
+    border-radius:12px; padding:18px 20px; margin:16px 0; }
+  .map { background:var(--page); border:1px solid var(--grid); border-radius:8px;
+    padding:12px; font:13px/1.25 ui-monospace,Menlo,Consolas,monospace; overflow:auto; }
+  .stats { display:flex; gap:24px; flex-wrap:wrap; margin:12px 0; }
+  .stats > div { display:flex; flex-direction:column; }
+  .num { font-size:26px; font-weight:600; }
+  .num.accent { color:var(--series-feas); }
+  .num.warn { color:var(--warn); }
+  .lbl { color:var(--muted); font-size:13px; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:760px) { .two-col { grid-template-columns:1fr; } }
+  ul { margin:6px 0; padding-left:20px; }
+  li { margin:4px 0; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th,td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--grid); }
+  th { color:var(--text-secondary); font-weight:600; }
+  td.perm { font-family:ui-monospace,Menlo,monospace; letter-spacing:2px; }
+  .ok { color:var(--good); } .no { color:var(--warn); }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--text-secondary); }
+  .legend { display:flex; gap:18px; margin:8px 0 4px; }
+  .legend span { display:inline-flex; align-items:center; gap:7px; color:var(--text-secondary); }
+  .sw { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  .chart { display:flex; align-items:flex-end; gap:28px; padding:16px 8px 0;
+    border-bottom:1px solid var(--baseline); }
+  .grp { display:flex; flex-direction:column; align-items:center; }
+  .barpair { display:flex; align-items:flex-end; gap:6px; height:240px; }
+  .barcol { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; }
+  .bar { width:22px; border-radius:4px 4px 0 0; }
+  .bar.total { background:var(--series-total); }
+  .bar.feasible { background:var(--series-feas); }
+  .tip { font-size:12px; color:var(--text-secondary); margin-bottom:3px; }
+  .xlabel { margin-top:8px; font-size:13px; text-align:center; color:var(--text-primary); }
+  .xlabel small { display:block; color:var(--muted); font-size:11px; margin-top:2px; }
+  .proof { background:var(--surface-1); border:1px solid var(--ring); border-radius:12px; padding:18px 20px; }
+  .proof code { background:var(--page); padding:1px 5px; border-radius:4px; }
+  .gap-pos { color:var(--good); font-weight:600; }
+</style>
+</head>
+<body class="viz-root">
+<div class="wrap">
+  <h1>推箱子：箱子到达目标的先后次序，会不会影响能不能过？</h1>
+  <p class="lead">
+    给 n 个箱子与 n 个目标各按行列编号，箱子 i 固定配对目标 i。一个<b>到达次序</b>就是编号的一个排列，
+    要求入位事件严格按该顺序发生。箱子一旦推入自己的目标即锁定、不可再推动。
+    本页用带次序约束的广度优先搜索，枚举每关的全部 n! 个排列，判断哪些次序可行；
+    不可行的次序都能指出是<b>哪两个箱子在争同一条宽度为 1 的通道</b>。
+  </p>
+
+  <h2>一、可行次序数 vs 全排列（按条数对比）</h2>
+  <div class="panel">
+    <div class="legend">
+      <span><i class="sw" style="background:var(--series-total)"></i>全排列 n!（总条数）</span>
+      <span><i class="sw" style="background:var(--series-feas)"></i>可行次序（实际能过的条数）</span>
+    </div>
+    <div class="chart">
+      <div class="grp">
+        <div class="barpair">
+          <div class="barcol">
+            <span class="tip">6</span>
+            <div class="bar total" style="height:55.0px" title="全排列 6"></div>
+          </div>
+          <div class="barcol">
+            <span class="tip">1</span>
+            <div class="bar feasible" style="height:9.2px" title="可行 1（堵死 5）"></div>
+          </div>
+        </div>
+        <div class="xlabel">L1<small>n!=6 可行=1<br>占比 0.167</small></div>
+      </div>
+      <div class="grp">
+        <div class="barpair">
+          <div class="barcol">
+            <span class="tip">6</span>
+            <div class="bar total" style="height:55.0px" title="全排列 6"></div>
+          </div>
+          <div class="barcol">
+            <span class="tip">3</span>
+            <div class="bar feasible" style="height:27.5px" title="可行 3（堵死 3）"></div>
+          </div>
+        </div>
+        <div class="xlabel">L2<small>n!=6 可行=3<br>占比 0.500</small></div>
+      </div>
+      <div class="grp">
+        <div class="barpair">
+          <div class="barcol">
+            <span class="tip">24</span>
+            <div class="bar total" style="height:220.0px" title="全排列 24"></div>
+          </div>
+          <div class="barcol">
+            <span class="tip">6</span>
+            <div class="bar feasible" style="height:55.0px" title="可行 6（堵死 18）"></div>
+          </div>
+        </div>
+        <div class="xlabel">L3<small>n!=24 可行=6<br>占比 0.250</small></div>
+      </div>
+      <div class="grp">
+        <div class="barpair">
+          <div class="barcol">
+            <span class="tip">24</span>
+            <div class="bar total" style="height:220.0px" title="全排列 24"></div>
+          </div>
+          <div class="barcol">
+            <span class="tip">1</span>
+            <div class="bar feasible" style="height:9.2px" title="可行 1（堵死 23）"></div>
+          </div>
+        </div>
+        <div class="xlabel">L4<small>n!=24 可行=1<br>占比 0.042</small></div>
+      </div></div>
+    <table style="margin-top:16px">
+      <thead><tr><th>关卡</th><th>箱数 n</th><th>全排列 n!</th><th>可行</th><th>差值（堵死条数）</th><th>可行占比</th><th>距 1/2 上界的余量</th></tr></thead>
+      <tbody><tr><td>L1-3箱单竖井</td><td>3</td><td>6</td><td>1</td><td>5</td><td>0.1667</td><td>0.3333</td></tr><tr><td>L2-3箱竖井加独立箱</td><td>3</td><td>6</td><td>3</td><td>3</td><td>0.5000</td><td>0.0000</td></tr><tr><td>L3-4箱双竖井</td><td>4</td><td>24</td><td>6</td><td>18</td><td>0.2500</td><td>0.2500</td></tr><tr><td>L4-4箱单竖井</td><td>4</td><td>24</td><td>1</td><td>23</td><td>0.0417</td><td>0.4583</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>二、四组关卡逐关拆解</h2>
+  
+    <section class="card" id="L1">
+      <h3>L1-3箱单竖井 <span class="muted">（n=3）</span></h3>
+      <pre class="map">########
+#      #
+# $$$@ #
+#.     #
+#.######
+#.######
+########
+</pre>
+      <div class="stats">
+        <div><span class="num">6</span><span class="lbl">全排列 n!</span></div>
+        <div><span class="num accent">1</span><span class="lbl">可行次序</span></div>
+        <div><span class="num warn">5</span><span class="lbl">被堵死</span></div>
+        <div><span class="num">0.1667</span><span class="lbl">可行占比</span></div>
+      </div>
+      <p class="feasible-list">可行次序：<b>321</b></p>
+      <div class="two-col">
+        <div><h4>几何先后约束</h4><ul><li>箱3 必须先于 箱2（争用通道格 r4c1）</li><li>箱2 必须先于 箱1（争用通道格 r3c1）</li></ul></div>
+        <div><h4>堵点取证（哪两个箱争同一条通道）</h4><ul><li>箱1 先入位、占住 r3c1，箱2 无法穿过（代表排列 123）</li><li>箱2 先入位、占住 r4c1，箱3 无法穿过（代表排列 213）</li></ul></div>
+      </div>
+      <details><summary>全部 6 条排列判定</summary>
+        <table><thead><tr><th>到达次序</th><th>判定</th></tr></thead><tbody><tr><td class='perm'>123</td><td class='no'>不可行</td></tr><tr><td class='perm'>132</td><td class='no'>不可行</td></tr><tr><td class='perm'>213</td><td class='no'>不可行</td></tr><tr><td class='perm'>231</td><td class='no'>不可行</td></tr><tr><td class='perm'>312</td><td class='no'>不可行</td></tr><tr><td class='perm'>321</td><td class='ok'>可行</td></tr></tbody></table>
+      </details>
+    </section>
+    <section class="card" id="L2">
+      <h3>L2-3箱竖井加独立箱 <span class="muted">（n=3）</span></h3>
+      <pre class="map">#########
+#       #
+# $$$@  #
+#.      #
+#.####.##
+#########
+</pre>
+      <div class="stats">
+        <div><span class="num">6</span><span class="lbl">全排列 n!</span></div>
+        <div><span class="num accent">3</span><span class="lbl">可行次序</span></div>
+        <div><span class="num warn">3</span><span class="lbl">被堵死</span></div>
+        <div><span class="num">0.5000</span><span class="lbl">可行占比</span></div>
+      </div>
+      <p class="feasible-list">可行次序：<b>213、231、321</b></p>
+      <div class="two-col">
+        <div><h4>几何先后约束</h4><ul><li>箱2 必须先于 箱1（争用通道格 r3c1）</li></ul></div>
+        <div><h4>堵点取证（哪两个箱争同一条通道）</h4><ul><li>箱1 先入位、占住 r3c1，箱2 无法穿过（代表排列 123）</li></ul></div>
+      </div>
+      <details><summary>全部 6 条排列判定</summary>
+        <table><thead><tr><th>到达次序</th><th>判定</th></tr></thead><tbody><tr><td class='perm'>123</td><td class='no'>不可行</td></tr><tr><td class='perm'>132</td><td class='no'>不可行</td></tr><tr><td class='perm'>213</td><td class='ok'>可行</td></tr><tr><td class='perm'>231</td><td class='ok'>可行</td></tr><tr><td class='perm'>312</td><td class='no'>不可行</td></tr><tr><td class='perm'>321</td><td class='ok'>可行</td></tr></tbody></table>
+      </details>
+    </section>
+    <section class="card" id="L3">
+      <h3>L3-4箱双竖井 <span class="muted">（n=4）</span></h3>
+      <pre class="map">##########
+#        #
+# $$$$@  #
+#        #
+#.######.#
+#.######.#
+##########
+</pre>
+      <div class="stats">
+        <div><span class="num">24</span><span class="lbl">全排列 n!</span></div>
+        <div><span class="num accent">6</span><span class="lbl">可行次序</span></div>
+        <div><span class="num warn">18</span><span class="lbl">被堵死</span></div>
+        <div><span class="num">0.2500</span><span class="lbl">可行占比</span></div>
+      </div>
+      <p class="feasible-list">可行次序：<b>3142、3412、3421、4231、4312、4321</b></p>
+      <div class="two-col">
+        <div><h4>几何先后约束</h4><ul><li>箱3 必须先于 箱1（争用通道格 r5c1）</li><li>箱4 必须先于 箱2（争用通道格 r5c8）</li></ul></div>
+        <div><h4>堵点取证（哪两个箱争同一条通道）</h4><ul><li>箱1 先入位、占住 r5c1，箱3 无法穿过（代表排列 1234）</li><li>箱2 先入位、占住 r5c8，箱4 无法穿过（代表排列 2134）</li></ul></div>
+      </div>
+      <details><summary>全部 24 条排列判定</summary>
+        <table><thead><tr><th>到达次序</th><th>判定</th></tr></thead><tbody><tr><td class='perm'>1234</td><td class='no'>不可行</td></tr><tr><td class='perm'>1243</td><td class='no'>不可行</td></tr><tr><td class='perm'>1324</td><td class='no'>不可行</td></tr><tr><td class='perm'>1342</td><td class='no'>不可行</td></tr><tr><td class='perm'>1423</td><td class='no'>不可行</td></tr><tr><td class='perm'>1432</td><td class='no'>不可行</td></tr><tr><td class='perm'>2134</td><td class='no'>不可行</td></tr><tr><td class='perm'>2143</td><td class='no'>不可行</td></tr><tr><td class='perm'>2314</td><td class='no'>不可行</td></tr><tr><td class='perm'>2341</td><td class='no'>不可行</td></tr><tr><td class='perm'>2413</td><td class='no'>不可行</td></tr><tr><td class='perm'>2431</td><td class='no'>不可行</td></tr><tr><td class='perm'>3124</td><td class='no'>不可行</td></tr><tr><td class='perm'>3142</td><td class='ok'>可行</td></tr><tr><td class='perm'>3214</td><td class='no'>不可行</td></tr><tr><td class='perm'>3241</td><td class='no'>不可行</td></tr><tr><td class='perm'>3412</td><td class='ok'>可行</td></tr><tr><td class='perm'>3421</td><td class='ok'>可行</td></tr><tr><td class='perm'>4123</td><td class='no'>不可行</td></tr><tr><td class='perm'>4132</td><td class='no'>不可行</td></tr><tr><td class='perm'>4213</td><td class='no'>不可行</td></tr><tr><td class='perm'>4231</td><td class='ok'>可行</td></tr><tr><td class='perm'>4312</td><td class='ok'>可行</td></tr><tr><td class='perm'>4321</td><td class='ok'>可行</td></tr></tbody></table>
+      </details>
+    </section>
+    <section class="card" id="L4">
+      <h3>L4-4箱单竖井 <span class="muted">（n=4）</span></h3>
+      <pre class="map">#########
+#       #
+# $$$$@ #
+#.      #
+#.#######
+#.#######
+#.#######
+#########
+</pre>
+      <div class="stats">
+        <div><span class="num">24</span><span class="lbl">全排列 n!</span></div>
+        <div><span class="num accent">1</span><span class="lbl">可行次序</span></div>
+        <div><span class="num warn">23</span><span class="lbl">被堵死</span></div>
+        <div><span class="num">0.0417</span><span class="lbl">可行占比</span></div>
+      </div>
+      <p class="feasible-list">可行次序：<b>4321</b></p>
+      <div class="two-col">
+        <div><h4>几何先后约束</h4><ul><li>箱4 必须先于 箱3（争用通道格 r5c1）</li><li>箱3 必须先于 箱2（争用通道格 r4c1）</li><li>箱2 必须先于 箱1（争用通道格 r3c1）</li></ul></div>
+        <div><h4>堵点取证（哪两个箱争同一条通道）</h4><ul><li>箱1 先入位、占住 r3c1，箱2 无法穿过（代表排列 1234）</li><li>箱2 先入位、占住 r4c1，箱3 无法穿过（代表排列 2134）</li><li>箱3 先入位、占住 r5c1，箱4 无法穿过（代表排列 3124）</li></ul></div>
+      </div>
+      <details><summary>全部 24 条排列判定</summary>
+        <table><thead><tr><th>到达次序</th><th>判定</th></tr></thead><tbody><tr><td class='perm'>1234</td><td class='no'>不可行</td></tr><tr><td class='perm'>1243</td><td class='no'>不可行</td></tr><tr><td class='perm'>1324</td><td class='no'>不可行</td></tr><tr><td class='perm'>1342</td><td class='no'>不可行</td></tr><tr><td class='perm'>1423</td><td class='no'>不可行</td></tr><tr><td class='perm'>1432</td><td class='no'>不可行</td></tr><tr><td class='perm'>2134</td><td class='no'>不可行</td></tr><tr><td class='perm'>2143</td><td class='no'>不可行</td></tr><tr><td class='perm'>2314</td><td class='no'>不可行</td></tr><tr><td class='perm'>2341</td><td class='no'>不可行</td></tr><tr><td class='perm'>2413</td><td class='no'>不可行</td></tr><tr><td class='perm'>2431</td><td class='no'>不可行</td></tr><tr><td class='perm'>3124</td><td class='no'>不可行</td></tr><tr><td class='perm'>3142</td><td class='no'>不可行</td></tr><tr><td class='perm'>3214</td><td class='no'>不可行</td></tr><tr><td class='perm'>3241</td><td class='no'>不可行</td></tr><tr><td class='perm'>3412</td><td class='no'>不可行</td></tr><tr><td class='perm'>3421</td><td class='no'>不可行</td></tr><tr><td class='perm'>4123</td><td class='no'>不可行</td></tr><tr><td class='perm'>4132</td><td class='no'>不可行</td></tr><tr><td class='perm'>4213</td><td class='no'>不可行</td></tr><tr><td class='perm'>4231</td><td class='no'>不可行</td></tr><tr><td class='perm'>4312</td><td class='no'>不可行</td></tr><tr><td class='perm'>4321</td><td class='ok'>可行</td></tr></tbody></table>
+      </details>
+    </section>
+
+  <h2>三、证明：可行次序数不超过全排列的给定比例</h2>
+  <div class="proof">
+    <p>取给定比例 <code>ρ = 1/2</code>，即断言每关可行次序数 <code>f ≤ n!/2</code>。</p>
+    <p><b>证明（配对交换论证）。</b>每条宽度为 1 的竖井在两个共用它的箱子（深箱 D、浅箱 S）之间
+    施加一条硬约束 <code>D ≺ S</code>：浅箱若先入位，会停在竖井格上，深箱无法再穿过它，因此任何
+    把 S 排在 D 前的排列都不可行。对全部 n! 个排列，按「交换 D、S 两个位置、其余不动」两两配对：
+    每一对里至多有一个满足 <code>D ≺ S</code>，于是满足该约束的排列至多占一半，即 <code>≤ n!/2</code>。
+    可行次序必须满足<b>所有</b>这类约束，故可行集合是该半集的子集，仍有 <code>f ≤ n!/2 = ρ·n!</code>。证毕。</p>
+    <p>逐关代入，误差写成「上界条数 − 实际可行条数」这一个数（正数=离上界还有多少条余量）：</p>
+    <ul>
+      <li>L1：n!=6，上界 6/2=3 条，实际 f=1，误差 = 3 − 1 = <b>2 条</b>（实测占比 1/6，距 1/2 差 1/3）。</li>
+      <li>L2：n!=6，上界 3 条，实际 f=3，误差 = 3 − 3 = <b>0 条</b>（恰好达到上界，占比 1/2）。</li>
+      <li>L3：n!=24，上界 12 条，实际 f=6，误差 = 12 − 6 = <b>6 条</b>（两条独立约束各砍一半，1/2×1/2=1/4）。</li>
+      <li>L4：n!=24，上界 12 条，实际 f=1，误差 = 12 − 1 = <b>11 条</b>（三条链式约束，占比 1/24）。</li>
+    </ul>
+    <p class="gap-pos">四关误差均 ≥ 0，即 f ≤ n!/2 全部成立；L2 取等，其余三关严格小于上界。</p>
+  </div>
+</div>
+</body>
+</html>
